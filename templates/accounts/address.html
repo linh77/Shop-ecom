@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+<!-- Header -->
+<header class="bg-dark py-5">
+    <div class="container px-4 px-lg-5 my-5">
+        <div class="text-center text-white">
+            <h1 class="display-4 fw-bolder">My Profile</h1>
+            <p class="lead fw-normal text-white-50 mb-0">View and manage your personal information</p>
+        </div>
+    </div>
+</header>
+
+<!-- Profile Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <!-- Profile Image Column -->
+            <div class="col-md-4 mb-4">
+                <div class="card border-0 shadow-lg">
+                    <div class="card-body text-center">
+                      <img src="{% if profile.profile_image %}
+                      {{ profile.profile_image.url }}
+                      {% else %}
+                      {% static 'profile_images/default/user.png' %}
+                      {% endif %}" 
+     class="rounded-circle img-thumbnail mb-3" 
+     style="width: 200px; height: 200px; object-fit: cover;" 
+     alt="Profile Image">
+                        <h5 class="card-title">{{ user.first_name }} {{ user.last_name }}</h5>
+                        <p class="text-muted">Customer</p>
+                        
+                    </div>
+                </div>
+            </div>
+
+ <!-- Addresses Section -->
+  <div class="col-md-8">
+    <div class="card border-0 shadow-lg">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4 class="card-title mb-0">My Addresses</h4>
+                <a href="{% url 'accounts:add_address' %}" class="btn btn-dark btn-sm">Add New Address</a>
+            </div>
+
+            {% if addresses %}
+                {% for address in addresses %}
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between">
+                                <h6 class="card-subtitle mb-2">
+                                    {{ address.full_name }}
+                                    {% if address.is_default %}
+                                        <span class="badge bg-dark ms-2">Default</span>
+                                    {% endif %}
+                                </h6>
+                                <div>
+                                    <a href="{% url 'accounts:edit_address' address.pk %}" 
+                                       class="btn btn-sm btn-outline-dark me-2">Edit</a>
+                                    <form method="POST" 
+                                          action="{% url 'accounts:delete_address' address.pk %}" 
+                                          class="d-inline">
+                                        {% csrf_token %}
+                                        <button type="submit" 
+                                                class="btn btn-sm btn-outline-danger"
+                                                onclick="return confirm('Are you sure you want to delete this address?')">
+                                            Delete
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                            <p class="card-text mb-1">{{ address.address_line1 }}</p>
+                            {% if address.address_line2 %}
+                                <p class="card-text mb-1">{{ address.address_line2 }}</p>
+                            {% endif %}
+                            <p class="card-text mb-1">
+                                {{ address.city }}, {{ address.state }} {{ address.postal_code }}
+                            </p>
+                            <p class="card-text mb-0">{{ address.country }}</p>
+                            <p class="card-text">
+                                <small class="text-muted">Phone: {{ address.phone }}</small>
+                            </p>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="text-center py-4">
+                    <p class="text-muted mb-0">No addresses added yet.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    </div>
+</div>
+               
+</section>
+{% endblock %}

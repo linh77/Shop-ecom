@@ -1,0 +1,21 @@
+{
+"explorer.confirmPasteNative": false,
+    "files.autoSave": "afterDelay",
+    "github.copilot.nextEditSuggestions.enabled": false,
+    "github.copilot.enable": {
+        "*": false,
+        "plaintext": false,
+        "markdown": false,
+        "scminput": false,
+        "python": false
+    },
+
+    "editor.bracketPairColorization.enabled": true,
+    "editor.bracketPairColorization.independentColorPoolPerBracketType": true,
+    "workbench.colorCustomizations": {
+         "editorBracketHighlight.foreground1": "#FFD700",
+         "editorBracketHighlight.foreground2": "#DA70D6",
+         "editorBracketHighlight.foreground3": "#87CEFA",
+    }
+
+}

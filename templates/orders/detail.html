@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Order Status Card -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4 class="fw-bold mb-0">Order #{{ order.id }}</h4>
+                        <div>
+                            <span class="badge bg-primary">{{ order.history.last.status|title }}</span>
+                            {% if order.history.last.paid %}
+                                <span class="badge bg-success ms-2">Paid</span>
+                            {% else %}
+                                <span class="badge bg-warning ms-2">Pending Payment</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="text-muted small">
+                        <p class="mb-1">Order Date: {{ order.created|date:"F j, Y, g:i a" }}</p>
+                        <p class="mb-0">Last Updated: {{ order.updated|date:"F j, Y, g:i a" }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order Items Card -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-light py-3">
+                    <h5 class="fw-bold mb-0">Order Items</h5>
+                </div>
+                <div class="card-body p-4">
+                    {% for item in order.items.all %}
+                    <div class="row align-items-center {% if not forloop.last %}mb-4{% endif %}">
+                        <div class="col-2">
+                            {% if item.product.image %}
+                                <img src="{{ item.product.image.url }}" class="img-fluid rounded" alt="{{ item.product.name }}">
+                            {% endif %}
+                        </div>
+                        <div class="col">
+                            <h6 class="fw-bold mb-1">{{ item.product.product_name }}</h6>
+                            <p class="text-muted small mb-0">Quantity: {{ item.quantity }}</p>
+                        </div>
+                        <div class="col-auto">
+                            <span class="fw-bold">${{ item.price }}</span>
+                        </div>
+                    </div>
+                    {% if not forloop.last %}<hr class="my-4">{% endif %}
+                    {% endfor %}
+                </div>
+                <div class="card-footer bg-light">
+                    <div class="row justify-content-end">
+                        <div class="col-auto">
+                            <table class="table table-sm table-borderless mb-0">
+                                <tr>
+                                    <td class="text-end">Subtotal:</td>
+                                    <td class="text-end fw-bold">${{ order.total_price }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-end">Tax (2%):</td>
+                                    <td class="text-end">${{ order.tax|floatformat:2 }}</td>
+                                </tr>
+                                <tr>
+                                    <td class="text-end"><strong>Total:</strong></td>
+                                    <td class="text-end"><strong class="text-primary">${{ order.grand_total|floatformat:2 }}</strong></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shipping Address Card -->
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-header bg-light py-3">
+                    <h5 class="fw-bold mb-0">Shipping Address</h5>
+                </div>
+                <div class="card-body p-4">
+                    <p class="fw-bold mb-1">{{ order.shipping_address.full_name }}</p>
+                    <p class="mb-1">{{ order.shipping_address.phone }}</p>
+                    <p class="mb-1">{{ order.shipping_address.address_line1 }}</p>
+                    {% if order.shipping_address.address_line2 %}
+                        <p class="mb-1">{{ order.shipping_address.address_line2 }}</p>
+                    {% endif %}
+                    <p class="mb-1">{{ order.shipping_address.city }}, {{ order.shipping_address.state }} {{ order.shipping_address.postal_code }}</p>
+                    <p class="mb-0">{{ order.shipping_address.country }}</p>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-flex justify-content-between">
+                <a href="{% url 'orders:order_history' %}" class="btn btn-outline-primary">
+                    Back to Orders
+                </a>
+                <!-- <a href="#" class="btn btn-primary" onclick="window.print()">
+                    Print Order
+                </a> -->
+                <a href="{% url 'home:index' %}" class="btn btn-primary" >
+                    Confirm
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
